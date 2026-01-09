@@ -10,9 +10,24 @@ const Navbar = () => {
       <div className="container">
         <Link className="navbar-brand" to="/">Book a Doctor</Link>
         <div className="collapse navbar-collapse">
+          <ul className="navbar-nav me-auto">
+            <li className="nav-item">
+              <Link className="nav-link" to="/doctors">Find Doctors</Link>
+            </li>
+          </ul>
           <ul className="navbar-nav ms-auto">
             {user ? (
               <>
+                {user.role === 'patient' && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/my-appointments">My Appointments</Link>
+                  </li>
+                )}
+                {user.role === 'admin' && (
+                  <li className="nav-item">
+                    <Link className="nav-link" to="/admin">Admin Dashboard</Link>
+                  </li>
+                )}
                 <li className="nav-item">
                   <span className="nav-link text-white">Welcome, {user.name}</span>
                 </li>

@@ -48,3 +48,29 @@ exports.registerDoctorProfile = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// Admin: Get unverified doctors
+exports.getUnverifiedDoctors = async (req, res) => {
+  try {
+    const doctors = await Doctor.find({ isVerified: false }).populate("userId", "name email");
+    res.json(doctors);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// Admin: Verify doctor
+exports.verifyDoctor = async (req, res) => {
+  try {
+    const doctor = await Doctor.findById(req.params.id);
+    if (doctor) {
+      doctor.isVerified = true;
+      await doctor.save();
+      res.json({ message: "Doctor verified successfully" });
+    } else {
+      res.status(404).json({ message: "Doctor not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

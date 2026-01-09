@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDB = require("./config/db");
 
 // Load env vars
@@ -16,6 +17,9 @@ app.use(express.json());
 
 // Enable CORS
 app.use(cors());
+
+// Static folder
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Mount routes
 app.use("/api/auth", require("./routes/authRoutes"));

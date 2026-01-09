@@ -30,3 +30,25 @@ exports.getMyAppointments = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// Upload document for appointment
+exports.uploadDocument = async (req, res) => {
+  try {
+    const appointment = await Appointment.findById(req.params.id);
+
+    if (!appointment) {
+      return res.status(404).json({ message: "Appointment not found" });
+    }
+
+    if (appointment.patientId.toString() !== req.user._id.toString()) {
+      return res.status(401).json({ message: "Not authorized" });
+    }
+
+    appointment.documentUrl = `/uploads/${req.file.filename}`;
+    await appointment.save();
+
+    res.json(appointment);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
